@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Assistance System</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .container {
+      max-width: 600px;
+	  margin-top: -10px;
+	 margin-bottom: 30px;
+      margin: 50px auto;
+      padding: 20px;
+      border: 2px solid #4CAF50;
+      border-radius: 10px;
+      background-color: #f2f2f2;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 20px; /* Adjust the width as needed */
+      height: auto;
+      margin-right: 5px;
+    }
+
+    h2 {
+      color: black;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color:black;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #26734d;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .crop-images {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .crop-image {
+  max-width: 300px; /* Adjust the width as needed */
+  max-height: 200px; /* Adjust the height as needed */
+  width: auto;
+  height: auto;
+  margin: 0 auto; /* Center the image horizontally */
+}
+
+	
+.weather-info {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center all items horizontally */
+  flex-direction: row; /* Arrange items horizontally */
+}
+
+.weather-icon-container {
+  margin-right: 20px; /* Add margin to separate from description */
+}
+
+.weather-icon {
+  width: 80px;
+  height: 80px;
+}
+
+.weather-description {
+  text-align: center; /* Center text within the description */
+}
+
+.weather-description p {
+  margin: 5px 0;
+  font-size: 24px;
+}
+
+.temperature {
+  font-size: 24px;
+  font-weight: bold;
+  color: black;
+}
+
+
+@media screen and (max-width: 768px) {
+  .container {
+    max-width: 600px;
+    margin-top: 100px; /* Add top margin for small screens */
+    margin-bottom: 30px;
+    margin: 30px auto; /* Adjust margin for small screens */
+    padding: 20px;
+    border: 2px solid #4CAF50;
+    border-radius: 10px;
+    background-color: #f2f2f2;
+  }
+
+  #formContainer {
+    height: 40%; /* Adjust the height of the form for small screens */
+  }
+}
+
+  
+
+  </style>
+</head>
+<body style="background-color: #D3D3D3">
+	
+	
+	<!-- Add this HTML inside the container div, before the form -->
+<div id="weatherContainer" class="weather-container">
+  <h1 style="margin-right: 20px;text-align: center">Weather Condition</h1>
+  <div class="weather-info">
+    <div class="weather-icon-container">
+      <img src="" alt="Weather Icon" class="weather-icon">
+    </div>
+    <div class="weather-description">
+      <p class="weather-condition">Loading...</p>
+      <p class="temperature">Loading...</p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+<!-- Add this script at the end of the body -->
+function fetchWeather(position) {
+  const { latitude, longitude } = position.coords;
+  const apiKey = "8b2da7de6b5817a4192a1106fa90e6cf"; // Replace with your OpenWeatherMap API key
+  const apiUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${apiKey}`;
+
+  fetch(apiUrl)
+    .then(response => response.json())
+    .then(data => {
+      const weatherDescription = data.weather[0].description;
+      const temperature = Math.round(data.main.temp - 273.15); // Convert temperature from Kelvin to Celsius
+      const iconCode = data.weather[0].icon;
+
+      const weatherContainer = document.getElementById("weatherContainer");
+      const weatherConditionElement = weatherContainer.querySelector(".weather-condition");
+      const temperatureElement = weatherContainer.querySelector(".temperature");
+      const weatherIconElement = weatherContainer.querySelector(".weather-icon");
+
+      weatherConditionElement.textContent = ` ${weatherDescription}`;
+      temperatureElement.textContent = ` ${temperature}°C`;
+      weatherIconElement.src = `http://openweathermap.org/img/w/${iconCode}.png`;
+      weatherIconElement.alt = weatherDescription;
+    })
+    .catch(error => {
+      console.error("Error fetching weather data:", error);
+      const weatherContainer = document.getElementById("weatherContainer");
+      weatherContainer.innerHTML = "<p>Failed to fetch weather data.</p>";
+    });
+}
+
+function handleError(error) {
+  console.error("Error getting user's location:", error);
+  const weatherContainer = document.getElementById("weatherContainer");
+  weatherContainer.innerHTML = "<p>Failed to get user's location.</p>";
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(fetchWeather, handleError);
+  } else {
+    console.error("Geolocation is not supported by this browser.");
+  }
+});
+
+	</script>
+<div class="container">
+  <div class="header">
+    <img src="https://www.clipartmax.com/png/middle/287-2874399_benzer-crop-science-crop-science-logo.png" alt="Logo" class="logo">
+    <h2 style="color:#26734d;align-items: center">Crop Selection</h2>
+  </div>
+  
+  <div id="formContainer">
+    <form id="cropForm">
+      <label for="soilFertility">Soil Fertility Level:</label>
+      <select id="soilFertility" class="form-control">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <label for="weatherCondition">Weather Condition:</label>
+      <select id="weatherCondition" class="form-control">
+        <option value="sunny">Sunny</option>
+        <option value="rainy">Rainy</option>
+        <option value="moderate">Moderate</option>
+        <option value="cold">Cold</option>
+      </select>
+      <button type="submit" class="btn btn-crop">Get Crop Recommendations</button>
+    </form>
+  </div>
+  
+  <h2 id="recommendationHeading"></h2>
+  
+  <div id="cropImages" class="crop-images" style="margin-top: 20px;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Vehn%C3%A4pelto_6.jpg" alt="Wheat" class="crop-image" style="display: none;">
+    <img src="https://amrafarms.com/wp-content/uploads/2021/02/pearl-millet-g4e2020213_1920.jpg" alt="Bajra" class="crop-image" style="display: none;">
+    <img src="https://www.agrifarming.in/wp-content/uploads/2015/04/Maize-Farming.jpg" alt="Maize" class="crop-image" style="display: none;">
+    <img src="https://media.istockphoto.com/id/1183896276/photo/ripe-rice-and-beautiful-sky-in-daylight.webp?b=1&s=170667a&w=0&k=20&c=UnVH0gP62m2Afg4_n8eGn3MaVgXkVeD__EFK6mtjhFQ=" alt="Rice" class="crop-image" style="display: none;">
+	<img src="https://ag.fmc.com/in/sites/default/files/styles/card_1_1440x1206/public/2023-10/Austral%20-%20Mobile%20hero%20image%201000x500_0.jpg?itok=KQSsHHmt" alt="Sugarcane" class="crop-image" style="display: none;">
+	<img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Jute_Field_Bangladesh_%287749587518%29.jpg" alt="Jute" class="crop-image" style="display: none;">
+	<img src="https://www.shutterstock.com/image-photo/soybean-field-rows-soya-bean-600nw-105493634.jpg" alt="Soyabean" class="crop-image" style="display: none;">
+	<img src="https://www.agrifarming.in/wp-content/uploads/2015/04/Green-Gram-Cultivation.jpg" alt="Green Gram" class="crop-image" style="display: none;">
+	 <img src="https://www.shutterstock.com/image-photo/indian-black-gram-crop-field-600nw-1580771146.jpg" alt="Black Gram" class="crop-image" style="display: none;">
+	 <img src="https://www.agrifarming.in/wp-content/uploads/2015/03/potato-farming.jpg" alt="Potato" class="crop-image" style="display: none;">
+	 <img src="https://assets.corteva.com/is/image/Corteva/IMG-Field_Peas_No_Longer_Just_an_Inexpensive_Rotation_Crop_1-Global?$image_desktop$" alt="Peas" class="crop-image" style="display: none;">
+	 <img src="https://multisite-assets.icl-growingsolutions.com/wp-content/uploads/2022/07/06115004/Carrots-cropfield-485px.jpg" alt="Carrot" class="crop-image" style="display: none;">
+    <!-- Add image elements for the rest of the crops -->
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const cropForm = document.getElementById("cropForm");
+  cropForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const soilFertility = document.getElementById("soilFertility").value;
+    const weatherCondition = document.getElementById("weatherCondition").value;
+    
+    // Based on soil fertility and weather condition, recommend crops
+    const recommendedCrops = recommendCrops(soilFertility, weatherCondition);
+    
+    // Hide all images initially
+    const cropImages = document.querySelectorAll(".crop-image");
+    cropImages.forEach(image => {
+      image.style.display = "none";
+    });
+
+    // Show the image for the recommended crop
+    const recommendedCrop = recommendedCrops[0]; // Assuming the first recommended crop
+    const recommendedCropImage = document.querySelector(`.crop-image[alt="${recommendedCrop}"]`);
+    if (recommendedCropImage) {
+      recommendedCropImage.style.display = "block";
+      document.getElementById("recommendationHeading").innerText = `Best crop for ${soilFertility} soil and ${weatherCondition} weather: ${recommendedCrop}`;
+    } else {
+      console.log("Recommended crop image not found.");
+    }
+  });
+});
+
+// Dummy function to recommend crops (replace with your logic)
+function recommendCrops(soilFertility, weatherCondition) {
+    // Recommendations based on soil fertility and weather condition
+    if (soilFertility === "low") {
+        if (weatherCondition === "sunny") {
+            return ["Wheat", "Bajra", "Maize"];
+        } else if (weatherCondition === "rainy") {
+            return ["Rice", "Sugarcane", "Jute"];
+        } else if (weatherCondition === "moderate") {
+            return ["Soyabean", "Green Gram", "Black Gram"];
+        } else if (weatherCondition === "cold") {
+            return ["Potato", "Peas", "Carrot"];
+        }
+    } else if (soilFertility === "medium") {
+        if (weatherCondition === "sunny") {
+            return ["Barley", "Maize", "Wheat"];
+        } else if (weatherCondition === "rainy") {
+            return ["Sugarcane", "Rice", "Jute"];
+        } else if (weatherCondition === "moderate") {
+            return ["Green Gram", "Black Gram", "Soyabean"];
+        } else if (weatherCondition === "cold") {
+            return ["Peas", "Potato", "Carrot"];
+        }
+    } else if (soilFertility === "high") {
+        if (weatherCondition === "sunny") {
+            return ["Sunflower", "Barley", "Wheat"];
+        } else if (weatherCondition === "rainy") {
+            return ["Jute", "Rice", "Sugarcane"];
+        } else if (weatherCondition === "moderate") {
+            return ["Black Gram", "Green Gram", "Soyabean"];
+        } else if (weatherCondition === "cold") {
+            return ["Carrot", "Peas", "Potato"];
+        }
+    }
+    // Add recommendations for other soil fertility levels and weather conditions here
+    return [];
+}
+</script>
+</body>
+</html>

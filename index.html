@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Assistance System</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Assistance System</title>
+  <link rel="stylesheet" href="style1.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+	 
+	 <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+	 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+	  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
+     
+	  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+	  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+      
+
+  <header>
+    <div class="container">
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
+        <h1>Farmer Assistance System</h1>
+      <nav>
+         <div class="logo-section">
+            <nav>
+				 
+                <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#weather">Weather & Crop</a></li>
+					
+                    
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+           
+        </div>
+  </header>
+		<script>
+		<script>
+function toggleMenu() {
+    var menu = document.querySelector('.logo-section ul');
+    menu.classList.toggle('show');
+}
+</script>
+
+
+			
+		
+
+  <section id="login" class="login-form">
+  <div class="login-container">
+    <div class="container">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" pattern="^(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,}$" required>
+          <small>Password must be at least 8 characters with 1 special symbol</small>
+        </div>
+        <button type="submit">Login</button>
+        <p style="color: white">Don't have an account? <a href="#" id="showSignupForm">Signup</a></p>
+      </form>
+      <form id="signupForm" style="display: none;">
+        <div class="form-group">
+          <label for="newUsername">New Username:</label>
+          <input type="text" id="newUsername" name="newUsername" required>
+        </div>
+        <div class="form-group">
+          <label for="newPassword">New Password:</label>
+          <input type="password" id="newPassword" name="newPassword" pattern="^(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,}$" required>
+          <small>Password must be at least 8 characters with 1 special symbol</small>
+        </div>
+        <button type="submit">Signup</button>
+        <p>Already have an account? <a href="#" id="showLoginForm">Login</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let registeredUsers = [];
+    let registeredPasswords = [];
+
+    // Check if there are existing users in local storage
+    const storedUsers = localStorage.getItem('registeredUsers');
+    if (storedUsers) {
+        registeredUsers = JSON.parse(storedUsers);
+    }
+
+    const storedPasswords = localStorage.getItem('registeredPasswords');
+    if (storedPasswords) {
+        registeredPasswords = JSON.parse(storedPasswords);
+    }
+
+    function showLoginForm() {
+        document.getElementById('signupForm').style.display = 'none';
+        document.getElementById('loginForm').style.display = 'block';
+    }
+
+    function showSignupForm() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('signupForm').style.display = 'block';
+    }
+
+    document.getElementById('showSignupForm').addEventListener('click', function(event) {
+        event.preventDefault();
+        showSignupForm();
+    });
+
+    document.getElementById('showLoginForm').addEventListener('click', function(event) {
+        event.preventDefault();
+        showLoginForm();
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        if (registeredUsers.includes(username)) {
+            const userAuthenticated = authenticateUser(username, password);
+            if (userAuthenticated) {
+                localStorage.setItem('loggedInUser', username);
+                console.log('Login successful. Redirecting...');
+                return;
+            } else {
+                console.log('Invalid password');
+            }
+        } else {
+            console.log('User not registered. Please sign up first.');
+        }
+
+        document.getElementById('password').value = '';
+    });
+
+    document.getElementById('signupForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const newUsername = document.getElementById('newUsername').value;
+        const newPassword = document.getElementById('newPassword').value;
+
+        if (!registeredUsers.includes(newUsername)) {
+            registeredUsers.push(newUsername);
+            registeredPasswords.push(newPassword);
+            localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+            localStorage.setItem('registeredPasswords', JSON.stringify(registeredPasswords));
+            console.log('Signup successful for:', newUsername);
+        } else {
+            console.log('Username already taken. Please choose another one.');
+        }
+    });
+
+    function authenticateUser(username, password) {
+        const index = registeredUsers.indexOf(username);
+        if (index !== -1) {
+            if (registeredPasswords[index] === password) {
+                return true;
+            }
+        }
+        return false;
+    }
+});
+
+
+
+
+</script>
+  <section id="home" class="home" style="display:none;background-color:gainsboro">
+    <div class="container">
+        <h2 style="color: white">Welcome to Farmer Assistance System</h2>
+        <div class="slider">
+            <!-- Add your slider images here -->
+            <img src="https://media.istockphoto.com/id/1280715716/photo/germany-stuttgart-magical-orange-sunset-sky-above-ripe-grain-field-nature-landscape-in-summer.jpg?s=612x612&w=0&k=20&c=TukToGq-LkmpxvEXEomC3d11prf_hDRSwA7pYsLYG50=" alt="Slider Image 1">
+			<img src="https://t3.ftcdn.net/jpg/06/05/61/50/360_F_605615034_RpMGRrK65iKPBBJNMhAM0y03tdMiA9vB.jpg" alt="Slider Image 2">
+			<img src="https://img.freepik.com/free-photo/harvesting-wheat-tranquil-meadow-sunset-generated-by-ai_24640-80628.jpg" alt="Slider Image 3">
+			
+			
+        </div>
+		
+        <h3 style="color: black">Your Farming Companion!</h3>
+        <p align="justify">At Farmer Assistance System, we're dedicated to providing you with the tools, resources, and support you need to thrive in today's agricultural landscape. Whether you're a small-scale farmer or managing a large agricultural operation, our platform offers comprehensive solutions tailored to your needs.</p>
+        <div class="button-container">
+            <a href="about.html" class="blink-button">Learn More</a>
+            <a href="contact.html" class="blink-button">Enquire Now</a>
+        </div>
+    </div>
+</section>
+
+
+  <section id="about" class="about" style="display:none;" >
+  
+  <iframe src="about.html" width="100%" height="1000px" style="margin-top: 50px;"></iframe>
+</section>
+
+
+<section id="services" class="services" style="display:none; text-align: center;">
+  <iframe src="services.html" width="100%" height="1000px" style="margin-top: 30px;"></iframe>
+</section>
+		
+
+
+
+
+
+  <section id="contact" class="contact" style="display:none;">
+     <iframe src="contact.html" width="100%" height="1000px" style="margin-top: 50px;"></iframe>
+  </section>
+
+  
+<section id="weather" class="weather" style="display:none;">
+  <iframe src="Weather_conditions.html" width="100%" height="1000px" style="margin-top: 50px;"></iframe>
+</section>
+	  <style>
+  @media screen and (max-width: 768px) {
+    #weather iframe {
+      margin-top: 50px; /* Adjust margin-top for small screens */
+    }
+  }
+</style>
+
+
+	
+	
+	
+
+
+
+  <script>
+	  
+	  
+// Add the weather section to the hideAllSections() function
+
+
+// Add event listener for the weather section in the navbar links loop
+document.addEventListener('DOMContentLoaded', function() {
+  const loginForm = document.getElementById('loginForm');
+  const loginSection = document.getElementById('login');
+  const homeSection = document.getElementById('home');
+  const aboutSection = document.getElementById('about');
+  const servicesSection = document.getElementById('services');
+  const contactSection = document.getElementById('contact');
+  const weatherSection = document.getElementById('weather'); // Added weather section variable
+
+  let isLoggedIn = false;
+
+  // Function to hide all sections except the specified one
+  function hideAllSections() {
+    homeSection.style.display = 'none';
+    aboutSection.style.display = 'none';
+    servicesSection.style.display = 'none';
+    contactSection.style.display = 'none';
+    weatherSection.style.display = 'none'; // Hide weather section
+  }
+
+  // Function to show the login section
+  function showLoginSection() {
+    loginSection.style.display = 'block';
+  }
+
+  // Function to show the home section and hide other sections
+  function showHomeSection() {
+    homeSection.style.display = 'block';
+    aboutSection.style.display = 'none';
+    servicesSection.style.display = 'none';
+    contactSection.style.display = 'none';
+    weatherSection.style.display = 'none'; // Hide weather section
+    loginSection.style.display = 'none';
+  }
+
+  // Add event listener to login form
+  
+	
+	
+	
+
+loginForm.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  // Perform login validation here
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+
+  // For demonstration purposes, assume login is successful if username and password are not empty
+  if (username && password) {
+	 
+    isLoggedIn = true;
+    showHomeSection();
+  } else {
+    alert('Invalid username or password. Please try again.');
+  }
+});
+
+signupForm.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  // Perform signup validation here
+  const newUsername = document.getElementById('newUsername').value;
+  const newPassword = document.getElementById('newPassword').value;
+
+  // For demonstration purposes, assume signup is successful if new username and password are not empty
+  if (newUsername && newPassword) {
+    alert('Signup successful! You can now login.');
+    isLoggedIn = true;
+    showHomeSection();
+    // Additional logic to handle signup (e.g., sending data to server)
+  } else {
+    alert('Invalid new username or password. Please try again.');
+  }
+});
+
+
+  // Add event listeners to navbar links
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(event) {
+      event.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      if (isLoggedIn) {
+        hideAllSections();
+        document.getElementById(targetId).style.display = 'block';
+      } else {
+        showLoginSection();
+      }
+    });
+  });
+});
+
+function toggleMenu() {
+  const nav = document.querySelector('.logo-section ul'); // Selector for the ul within .logo-section
+  nav.classList.toggle('show-menu'); // Toggle the 'show-menu' class on the menu ul
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    // Add event listener to each menu item
+    document.querySelectorAll('.logo-section ul li a').forEach(menuItem => {
+        menuItem.addEventListener('click', function (e) {
+            // Hide the menu list when a menu item is clicked
+            const nav = document.querySelector('.logo-section ul');
+            nav.classList.remove('show-menu');
+        });
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent form submission
+        // Your login form handling code goes here
+    }); 
+});
+	  
+	  
+	  
+
+  </script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const slides = document.querySelectorAll('.slider img');
+      const sliderNav = document.createElement('div');
+      sliderNav.classList.add('slider-dots');
+
+      slides.forEach((slide, index) => {
+        const dot = document.createElement('span');
+        dot.classList.add('dot');
+        if (index === 0) {
+          dot.classList.add('active');
+        }
+        sliderNav.appendChild(dot);
+
+        dot.addEventListener('click', () => {
+          goToSlide(index);
+        });
+      });
+
+      document.querySelector('.slider').appendChild(sliderNav);
+
+      let currentSlide = 0;
+      const slideInterval = setInterval(nextSlide, 2000);
+
+      function nextSlide() {
+        goToSlide(currentSlide + 1);
+      }
+
+      function goToSlide(n) {
+        slides[currentSlide].style.display = 'none';
+        sliderNav.querySelector('.active').classList.remove('active');
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].style.display = 'block';
+        sliderNav.querySelectorAll('span')[currentSlide].classList.add('active');
+      }
+    });
+  </script>
+	
+	
+
+
+	
+	<script>
+		document.addEventListener("DOMContentLoaded", function() {
+  const cropForm = document.getElementById("cropForm");
+  cropForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const soilFertility = document.getElementById("soilFertility").value;
+    const weatherCondition = document.getElementById("weatherCondition").value;
+    
+    // Based on soil fertility and weather condition, recommend crops
+    const recommendedCrops = recommendCrops(soilFertility, weatherCondition);
+    
+    // Hide all images initially
+    const cropImages = document.querySelectorAll(".crop-image");
+    cropImages.forEach(image => {
+      image.style.display = "none";
+    });
+
+    // Show the image for the recommended crop
+    const recommendedCropImage = document.querySelector(`.crop-images img[alt="${recommendedCrops[0]}"]`);
+    if (recommendedCropImage) {
+      recommendedCropImage.style.display = "block";
+    } else {
+      console.log("Recommended crop image not found.");
+    }
+  });
+});
+
+		
+	</script>
+  <script>
+    AOS.init();
+</script>
+
+</body>
+</html>

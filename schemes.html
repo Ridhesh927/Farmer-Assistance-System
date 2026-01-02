@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Guidelines and Farmer Schemes</title>
+  <style>
+    .content-section {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h2 style="margin-top: 20px; text-align: center;">Government Guidelines and Farmer Schemes</h2>
+
+<div id="content-section-1" class="content-section" style="margin-bottom: 40px;margin-top: 40px;">
+  <p>Pradhan Mantri Krishi Sinchayee Yojana - Per Drop More Crop (Micro-irrigation Component)</p>
+  <a href="https://mahadbt.maharashtra.gov.in/Farmer/SchemeData/SchemeData?str=E9DDFA703C38E51AC7B56240D6D84F28">Pradhan Mantri Krishi Sinchayee Yojana - Per Drop More Crop (Micro-irrigation Component)</a>
+</div>
+
+<div id="content-section-2" class="content-section" style="margin-bottom: 40px;">
+  <p>Sub-mission on Farm Mechanization</p>
+  <a href="https://mahadbt.maharashtra.gov.in/Farmer/SchemeData/SchemeData?str=E9DDFA703C38E51A23C0254248DAFF28">Sub-mission on Farm Mechanization</a>
+</div>
+
+<!-- Add other content sections similarly -->
+
+<script>
+  function showContent(sectionId) {
+    // Hide all content sections
+    var contentSections = document.querySelectorAll('.content-section');
+    contentSections.forEach(function(section) {
+      section.style.display = 'none';
+    });
+
+    // Show the selected content section
+    var selectedSection = document.getElementById(sectionId);
+    selectedSection.style.display = 'block';
+  }
+</script>
+</body>
+</html>
